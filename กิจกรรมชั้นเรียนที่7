@@ -1,0 +1,28 @@
+import tkinter as tk
+
+# ฟังก์ชันนับถอยหลัง
+def countdown(time_left):
+    if time_left > 0:
+        label.config(text=f"นับถอยหลัง: {time_left} วินาที")
+        root.after(1000, countdown, time_left - 1)  # เรียกตัวเองใหม่ทุก 1 วินาที
+    else:
+        # แสดงข้อมูลเมื่อจบนับถอยหลัง
+        label.config(
+            text="ชื่อ - นามสกุล : พิมพ์มาดา เที่ยงสั้น\n"
+                 "ชื่อเล่น : เนย\n"
+                 "ห้องเรียน : ม.5/8\n"
+                 "แผนการเรียน : วิทย์-คณิต\n"
+                 "อยากเรียนคณะ : นิเทศศาสตร์"
+        )
+
+# สร้างหน้าต่างหลัก
+root = tk.Tk()
+root.title("โปรแกรมนับเวลาถอยหลัง")
+
+label = tk.Label(root, text="", font=("Tahoma", 16))
+label.pack(pady=20)
+
+# เริ่มนับถอยหลัง 10 วินาที
+countdown(10)
+
+root.mainloop()
